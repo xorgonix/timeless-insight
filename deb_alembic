@@ -1,0 +1,297 @@
+./app/router/user_router.py
+from fastapi import APIRouter, Depends, HTTPException, Request, Form
+from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.templating import Jinja2Templates
+from sqlalchemy.orm import Session
+from typing import Optional  # Import Optional
+from app.database import get_db
+from app.models import User
+from app import crud
+from app.schemas import UserCreate, UserUpdate
+
+# Create the APIRouter instance
+router = APIRouter()
+# Define the location of the templates
+templates = Jinja2Templates(directory="app/templates")
+
+# Login page route (GET request)
+@router.get("/login", response_class=HTMLResponse, name="login_get")
+async def login_get(request: Request):
+    return templates.TemplateResponse("login.html", {"request": request})
+
+# Login route for form submission (POST request)
+@router.post("/login", name="login_post")
+async def login_post(request: Request, email: str = Form(...), password: str = Form(...), db: Session = Depends(get_db)):
+    # TODO: Implement user authentication logic
+    return RedirectResponse(url="/user/profile", status_code=303)
+
+# Registration page route (GET request)
+@router.get("/register", response_class=HTMLResponse, name="register_get")
+async def register_get(request: Request):
+    return templates.TemplateResponse("register.html", {"request": request})
+
+# Registration route for form submission (POST request)
+@router.post("/register", name="register_post")
+async def register_post(
+    request: Request,
+    email: str = Form(...),
+    password: str = Form(...),
+    first_name: str = Form(...),
+    last_name: str = Form(...),
+    birth_date: Optional[str] = Form(None),  # Make sure Form can accept None
+    birth_time: Optional[str] = Form(None),
+    location: Optional[str] = Form(None),
+    db: Session = Depends(get_db)
+):
+    user = UserCreate(
+        email=email,
+        password=password,
+        first_name=first_name,
+        last_name=last_name
+        #birth_date=birth_date,  # This should work now
+        #birth_time=birth_time,
+        #location=location
+    )
+    db_user = crud.create_user(db, user)
+    return RedirectResponse(url="/login", status_code=303)
+
+# Profile page route (GET request)
+@router.get("/profile", response_class=HTMLResponse, name="profile")
+async def profile(request: Request, db: Session = Depends(get_db)):
+    # TODO: Implement user authentication
+    # For now, we'll use a dummy user
+    user = crud.get_user(db, user_id=1)  # Dummy user for now
+    return templates.TemplateResponse("profile.html", {"request": request, "user": user})
+
+# Edit profile page route (GET request)
+@router.get("/edit-profile", response_class=HTMLResponse, name="edit_profile_get")
+async def edit_profile_get(request: Request, db: Session = Depends(get_db)):
+    # TODO: Implement user authentication
+    user = crud.get_user(db, user_id=1)
+    return templates.TemplateResponse("edit_profile.html", {"request": request, "user": user})
+
+# Edit profile form submission route (POST request)
+@router.post("/edit-profile", name="edit_profile_post")
+async def edit_profile_post(
+    request: Request,
+    first_name: str = Form(...),
+    last_name: str = Form(...),
+    birth_date: str = Form(None),  # Optional fields
+    birth_time: str = Form(None),  # Optional fields
+    location: str = Form(None),    # Optional fields
+    db: Session = Depends(get_db)
+):
+    # Update the user profile information
+    user_update = UserUpdate(
+        first_name=first_name,
+        last_name=last_name,
+        birth_date=birth_date,
+        birth_time=birth_time,
+        location=location
+    )
+    updated_user = crud.update_user(db, user_id=1, user=user_update)  # Dummy user for now
+    return RedirectResponse(url="/user/profile", status_code=303)
+
+
+
+
+./app/models/user.py
+from sqlalchemy import Column, Integer, String, Date, Time, JSON, DateTime, Text
+from sqlalchemy.sql import func
+from app.database import Base
+from pydantic import BaseModel, EmailStr, Field
+from typing import Optional
+
+# SQLAlchemy User model
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, index=True)
+    email = Column(String, unique=True, index=True)
+    password_hash = Column(String)
+    first_name = Column(String)
+    last_name = Column(String)
+    role_id = Column(Integer)
+    birth_date = Column(Date, nullable=True)  # Allow null values for optional fields
+    birth_time = Column(Time, nullable=True)  # Allow null values for optional fields
+    location = Column(String, nullable=True)  # Allow null values for optional fields
+    mbti_profile = Column(JSON, nullable=True)  # Optional profile fields
+    numerology_profile = Column(JSON, nullable=True)
+    astrology_profile = Column(JSON, nullable=True)
+    iching_progress = Column(JSON, nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), onupdate=func.now())
+
+# Pydantic schema for creating a user
+class UserCreate(BaseModel):
+    email: EmailStr
+    password: str
+    first_name: str
+    last_name: str
+    birth_date: Optional[str] = None  # Optional field
+    birth_time: Optional[str] = None  # Optional field
+    location: Optional[str] = None    # Optional field
+
+    class Config:
+        from_attributes = True
+
+# SQLAlchemy Contact model for the Contact form submissions
+class Contact(Base):
+    __tablename__ = "contacts"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String(100), nullable=False)
+    email = Column(String(100), nullable=False)
+    subject = Column(String(200), nullable=False)
+    message = Column(Text, nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+./main.py
+
+from fastapi import FastAPI, Request, Form, Depends
+from starlette.middleware.sessions import SessionMiddleware  # Import SessionMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from fastapi.responses import HTMLResponse
+from sqlalchemy.orm import Session
+from app.database import engine, Base, SessionLocal
+from app.routes import user_router, main_router
+
+app = FastAPI()
+
+# Add SessionMiddleware for session management
+app.add_middleware(SessionMiddleware, secret_key="your_secret_key_here")
+
+
+# Create database tables (if using SQLAlchemy)
+Base.metadata.create_all(bind=engine)
+
+# Mount static files (e.g., CSS, JS, images)
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
+
+# Include the routers
+app.include_router(user_router.router, prefix="/user")
+app.include_router(main_router.router)
+
+# Set up Jinja2 templates
+templates = Jinja2Templates(directory="app/templates")
+
+# Dependency to get the database session
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+# Example route: Contact page (GET and POST)
+@app.get("/contact", response_class=HTMLResponse)
+async def contact(request: Request):
+    return templates.TemplateResponse("contact.html", {"request": request})
+
+@app.post("/contact", response_class=HTMLResponse)
+async def submit_contact(
+    request: Request,
+    name: str = Form(...),
+    email: str = Form(...),
+    subject: str = Form(...),
+    message: str = Form(...),
+    db: Session = Depends(get_db)
+):
+    contact = Contact(name=name, email=email, subject=subject, message=message)
+    db.add(contact)
+    db.commit()
+    return templates.TemplateResponse("contact_success.html", {"request": request})
+
+# Main entry point to start the FastAPI app
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run("main:app", host="localhost", port=8000, reload=True)
+
+
+
+.app/templates/register.html
+{% extends "base.html" %}
+
+{% block title %}Register - Timeless Insight{% endblock %}
+
+{% block content %}
+<div class="container">
+    <article class="card" style="max-width: 500px; margin: 0 auto; padding: 2rem;">
+        <h1 style="text-align: center;">Register</h1>
+        <form action="{{ url_for('register_post') }}" method="post">
+            <label for="first_name">First Name:</label>
+            <input type="text" id="first_name" name="first_name" required>
+            
+            <label for="last_name">Last Name:</label>
+            <input type="text" id="last_name" name="last_name" required>
+            
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+        
+
+        
+            <button type="submit">Register</button>
+        </form>
+        
+        <p style="text-align: center; margin-top: 1rem;">Already have an account? <a href="{{ url_for('login_get') }}">Login here</a></p>
+    </article>
+</div>
+{% endblock %}
+
+
+
+
+and the result is:  await self.middleware_stack(scope, receive, send)
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\middleware\sessions.py", line 85, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\timeless-insight\app\routes\user_router.py", line 45, in register_post
+    user = UserCreate(
+           ^^^^^^^^^^^
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\pydantic\main.py", line 193, in __init__
+    self.__pydantic_validator__.validate_python(data, self_instance=self)
+pydantic_core._pydantic_core.ValidationError: 3 validation errors for UserCreate
+birth_date
+  Field required [type=missing, input_value={'email': 'dev@local.host...'last_name': 'Andersen'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.8/v/missing
+birth_time
+  Field required [type=missing, input_value={'email': 'dev@local.host...'last_name': 'Andersen'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.8/v/missing
+location
+  Field required [type=missing, input_value={'email': 'dev@local.host...'last_name': 'Andersen'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.8/v/missing

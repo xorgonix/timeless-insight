@@ -1,0 +1,122 @@
+{
+    "birth_details": {
+        "ascendant": {
+            "sign": "Taurus",
+            "degrees": 13.53
+        },
+        "location": {
+            "latitude": 56.36,
+            "longitude": 8.6164
+        }
+    },
+    "planets": {
+        "Sun": {
+            "sign": "Aquarius",
+            "degrees": 322.83,
+            "retrograde": false
+        },
+        "Moon": {
+            "sign": "Aries",
+            "degrees": 8.5,
+            "retrograde": true
+        },
+        "Mercury": {
+            "sign": "Aquarius",
+            "degrees": 320.92,
+            "retrograde": false
+        },
+        "Venus": {
+            "sign": "Pisces",
+            "degrees": 344.8,
+            "retrograde": false
+        },
+        "Mars": {
+            "sign": "Gemini",
+            "degrees": 61.07,
+            "retrograde": false
+        },
+        "Jupiter": {
+            "sign": "Sagittarius",
+            "degrees": 240.69,
+            "retrograde": false
+        },
+        "Saturn": {
+            "sign": "Capricorn",
+            "degrees": 274.5,
+            "retrograde": false
+        },
+        "Uranus": {
+            "sign": "Leo",
+            "degrees": 134.54,
+            "retrograde": true
+        },
+        "Neptune": {
+            "sign": "Scorpio",
+            "degrees": 217.52,
+            "retrograde": true
+        },
+        "Pluto": {
+            "sign": "Virgo",
+            "degrees": 153.81,
+            "retrograde": true
+        }
+    },
+    "houses": {
+        "whole_sign": [
+            "Taurus",
+            "Gemini",
+            "Cancer",
+            "Leo",
+            "Virgo",
+            "Libra",
+            "Scorpio",
+            "Sagittarius",
+            "Capricorn",
+            "Aquarius",
+            "Pisces",
+            "Aries"
+        ],
+        "placidus": [
+            13.53,
+            34.97,
+            56.4,
+            77.84,
+            99.28,
+            120.71,
+            142.15,
+            193.53,
+            214.97,
+            236.4,
+            257.84,
+            279.28,
+            300.71
+        ]
+    },
+    "aspects": [
+        [
+            "Sun",
+            "Mercury",
+            "Conjunction"
+        ],
+        [
+            "Moon",
+            "Saturn",
+            "Square"
+        ],
+        [
+            "Mars",
+            "Jupiter",
+            "Opposition"
+        ],
+        [
+            "Mars",
+            "Pluto",
+            "Square"
+        ],
+        [
+            "Jupiter",
+            "Pluto",
+            "Square"
+        ]
+    ]
+}

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Ching Toss</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/showdown/dist/showdown.min.js"></script>
+  <style>
+    /* Custom styles for compact layout */
+    #hexagram-container {
+      display: flex;
+      justify-content: space-between;
+      padding: 1em;
+      max-width: 600px;
+      margin: 0 auto; /* Centering the bounding box */
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+
+    #buttons-container {
+      text-align: center;
+      margin-top: 1em;
+    }
+
+    /* Adjusting flex item alignment */
+    #hexagram-container div {
+      flex: 1;
+      text-align: center;
+      margin: 0 1em;
+    }
+
+    /* Reducing button width and adding margin */
+    button {
+      width: 100%;
+      margin-top: 0.5em;
+    }
+
+    /* For text input styling */
+    #query-input {
+      margin-bottom: 1em;
+    }
+
+    /* For displaying the OpenAI response */
+    #response-container {
+      margin-top: 1em;
+      padding: 1em;
+      border-top: 1px solid #ccc;
+      font-style: ;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <h1>I Ching Toss</h1>
+
+    <!-- Textbox for the query (what the toss is about) -->
+    <label for="query-input">Enter your question or query for the toss:</label>
+    <input type="text" id="query-input" placeholder="What is your question for the I Ching?" required>
+
+    <div id="hexagram-container">
+      <div>
+        <h3>Primary Hexagram</h3>
+        <div id="primary-hexagram"></div>
+      </div>
+      <div>
+        <h3>Changing Lines</h3>
+        <div id="changing-lines"></div>
+      </div>
+      <div>
+        <h3>Secondary Hexagram</h3>
+        <div id="secondary-hexagram"></div>
+      </div>
+    </div>
+
+    <div id="buttons-container">
+      <!-- Six buttons for six lines -->
+      <button id="btn1" onclick="tossLine(1)">Toss Line 1</button>
+      <button id="btn2" onclick="tossLine(2)" disabled>Toss Line 2</button>
+      <button id="btn3" onclick="tossLine(3)" disabled>Toss Line 3</button>
+      <button id="btn4" onclick="tossLine(4)" disabled>Toss Line 4</button>
+      <button id="btn5" onclick="tossLine(5)" disabled>Toss Line 5</button>
+      <button id="btn6" onclick="tossLine(6)" disabled>Toss Line 6</button>
+    </div>
+
+    <!-- This is where the OpenAI GPT response will appear -->
+    <div id="response-container"></div>
+
+  </main>
+
+  <script>
+    let primaryHexagram = [];
+    let secondaryHexagram = [];
+    let changingLines = [];
+    const MODEL = "gpt-4o";  // Assuming the model is GPT-4o
+    const openaiApiKey = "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";  // Replace with your actual OpenAI API key
+    // Initialize Showdown converter for Markdown to HTML
+    const converter = new showdown.Converter();
+
+    async function tossLine(lineNumber) {
+        // Simulate a toss to determine if the line is Yin or Yang
+        const totalRemainder = Math.floor(Math.random() * 4) + 6; // Random remainder between 6 and 9 for demonstration
+  
+        // Determine primary hexagram line type
+        const primaryLine = (totalRemainder === 9 || totalRemainder === 7) ? "⚊" : "⚋";
+        
+        // Determine if it's a changing line (9 or 6 changes)
+        const isChangingLine = (totalRemainder === 9 || totalRemainder === 6);
+        const changingLine = isChangingLine ? "✧" : ""; // Mark changing lines with ✧ for illustration
+  
+        // Determine the secondary hexagram based on whether the line changes
+        const secondaryLine = (totalRemainder === 9) ? "⚋" : (totalRemainder === 6) ? "⚊" : primaryLine;
+  
+        // Update hexagram arrays
+        primaryHexagram.unshift(primaryLine); // Build primary hexagram from bottom to top
+        secondaryHexagram.unshift(secondaryLine); // Build secondary hexagram from bottom to top
+        changingLines.unshift(changingLine); // Store markers for changing lines
+  
+        // Update displays
+        document.getElementById('primary-hexagram').innerText = primaryHexagram.join('\n');
+        document.getElementById('changing-lines').innerText = changingLines.join('\n');
+        document.getElementById('secondary-hexagram').innerText = secondaryHexagram.join('\n');
+  
+        // Disable current button and enable the next one
+        if (lineNumber < 6) {
+          document.getElementById(`btn${lineNumber}`).disabled = true;
+          document.getElementById(`btn${lineNumber + 1}`).disabled = false;
+        } else {
+          document.getElementById(`btn${lineNumber}`).disabled = true;
+  
+          // After the final line is tossed, send the hexagram to OpenAI
+          const query = document.getElementById("query-input").value;
+          if (query) {
+            try {
+              console.log("Calling OpenAI API...");
+              const result = await analyzeThrow(query);
+
+
+              // Convert Markdown to HTML using Showdown
+              const htmlContent = converter.makeHtml(result);
+
+              // Inject HTML content into the response container
+              document.getElementById("response-container").innerHTML = htmlContent;
+
+              //document.getElementById("response-container").innerText = result;
+              console.log("OpenAI Response: ", result);
+            } catch (error) {
+              console.error("Error calling OpenAI API: ", error);
+              document.getElementById("response-container").innerText = `Error: ${error.message}`;
+            }
+          } else {
+            document.getElementById("response-container").innerText = "No query entered. Please refresh and try again.";
+          }
+        }
+      }
+  
+      // Function to call OpenAI API and analyze the toss
+      async function analyzeThrow(query) {
+        const prompt = `
+          The I Ching hexagram toss has generated the following results:
+  
+          Primary Hexagram:
+          ${primaryHexagram.join('\n')}
+  
+          Changing Lines:
+          ${changingLines.join('\n')}
+  
+          Secondary Hexagram:
+          ${secondaryHexagram.join('\n')}
+  
+          The user has asked the following question:
+          "${query}"
+  
+          Please provide a thorough analysis based on these hexagram results and the user's query.
+        `;
+        try {
+          const response = await fetch('https://api.openai.com/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${openaiApiKey}` // Ensure your API key is correctly set
+            },
+            body: JSON.stringify({
+              model: MODEL,
+              messages: [
+                { role: "system", content: "You have a deep understanding of I Ching and the readings, you are also gifted in your ability to write clear, illuminating insigts for those you do interpratation for." },
+                { role: "user", content: prompt }
+              ],
+              temperature: 0.7
+            })
+          });
+  
+          if (!response.ok) {
+            throw new Error(`API request failed with status ${response.status}`);
+          }
+  
+          const data = await response.json();
+          if (data.choices && data.choices.length > 0) {
+            return data.choices[0].message.content;
+          } else {
+            throw new Error("No valid response from OpenAI");
+          }
+        } catch (error) {
+          console.error("Error in analyzeThrow function: ", error);
+          throw error;
+        }
+      }
+  
+      // Initialize hexagram display with empty lines
+      document.getElementById('primary-hexagram').innerText = '';
+      document.getElementById('changing-lines').innerText = '';
+      document.getElementById('secondary-hexagram').innerText = '';
+  </script>

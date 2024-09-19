@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome to FastAPI MVP{% endblock %}
+
+{% block content %}
+<h1>Welcome to FastAPI MVP</h1>
+<p>This is a simple FastAPI web application using Jinja2 templating.</p>
+{% if request.session.get("user_id") %}
+    <p>You are logged in. Enjoy your stay!</p>
+{% else %}
+    <p>Please <a href="{{ url_for('login_get') }}">login</a> or <a href="{{ url_for('register_get') }}">register</a> to access all features.</p>
+{% endif %}
+{% endblock %}

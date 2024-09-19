@@ -1,0 +1,147 @@
+#main.py
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from app.database import engine, SessionLocal
+
+app = FastAPI()
+
+# Mount static files
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
+
+# Set up templates
+templates = Jinja2Templates(directory="app/templates")
+
+# Import routers
+from app.routes import main_router, user_router, i_ching_router, astrology_router, numerology_router, mbti_router, api_router
+
+# Include routers
+app.include_router(main_router)
+app.include_router(user_router, prefix="/user", tags=["user"])
+app.include_router(i_ching_router, prefix="/i-ching")
+app.include_router(astrology_router, prefix="/astrology")
+app.include_router(numerology_router, prefix="/numerology")
+app.include_router(mbti_router, prefix="/mbti")
+app.include_router(api_router, prefix="/api")
+
+# Make templates available to routes
+app.state.templates = templates
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
+
+
+
+
+#./app/routes/main_router.py
+from fastapi import APIRouter, Request
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
+
+router = APIRouter()
+templates = Jinja2Templates(directory="app/templates")
+
+@router.get("/", response_class=HTMLResponse, name="home")
+async def read_root(request: Request):
+    return templates.TemplateResponse("index.html", {"request": request})
+from fastapi import APIRouter, Request
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
+
+router = APIRouter()
+templates = Jinja2Templates(directory="app/templates")
+
+@router.get("/", response_class=HTMLResponse, name="home")
+async def home(request: Request):
+    return templates.TemplateResponse("index.html", {"request": request})
+
+@router.get("/about", response_class=HTMLResponse, name="about")
+async def about(request: Request):
+    return templates.TemplateResponse("about.html", {"request": request})
+
+@router.get("/contact", response_class=HTMLResponse, name="contact")
+async def contact(request: Request):
+    return templates.TemplateResponse("contact.html", {"request": request})
+
+
+
+output is:  
+    
+(venv) PS C:\dev\timeless-insight> python main.py
+INFO:     Started server process [26052]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61876 - "GET / HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 406, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 70, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\timeless-insight\app\routes\main_router.py", line 20, in home
+    return templates.TemplateResponse("index.html", {"request": request})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\templating.py", line 209, in TemplateResponse
+    return _TemplateResponse(
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\templating.py", line 40, in __init__
+    content = template.render(context)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\jinja2\environment.py", line 1304, in render
+    self.environment.handle_exception()
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\jinja2\environment.py", line 939, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "app\templates\index.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "app\templates\base.html", line 13, in top-level template code
+    <li><a href="{{ url_for('main_router:home') }}">Home</a></li>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\templating.py", line 126, in url_for
+    return request.url_for(name, **path_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\requests.py", line 179, in url_for
+    url_path = router.url_path_for(name, **path_params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\timeless-insight\venv\Lib\site-packages\starlette\routing.py", line 662, in url_path_for
+    raise NoMatchFound(name, path_params)
+starlette.routing.NoMatchFound: No route exists for name "main_router:home" and params "".
+    

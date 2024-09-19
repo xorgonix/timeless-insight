@@ -1,0 +1,105 @@
+fastapi web app using jinjaq2 templateing.
+
+let users log in with a email/password, but make it compatible with a future use of loggin in with google or github or facebook
+
+use sqlalchemy with sqlite
+
+lets have a main.py in the top lever directory, and below that th4e3 following stucture. 
+
+use pico css for styleing.
+
+have dark/light modes
+
+
+main.py
+.gitignore
+.env
+
+/app
+    /static
+        /css
+            - styles.css         # Main CSS file
+        /js
+            - scripts.js         # Main JavaScript file
+        /assets
+            - background.jpg     # Background images
+            - icons/             # Icon files
+    /templates
+        - base.html              # Base template layout
+        - index.html             # Home page template
+        /user
+            - signup.html        # Signup page template
+            - login.html         # Login page template
+            - profile.html       # User profile page
+            - reset password
+        /paths
+            /i_ching
+                iching.html      # I Ching pages (top page with descriptive stuff)
+                reading.html     # user either pics the virtual casting of coins/sticks or does it for real and enters the results of the activity 
+
+            /astrology
+                astrology.html   # astrology pages  (top page with descriptive stuff)  also place for entry of birthadate, location, time
+
+            /mbti
+                mbti.html        # mbti pages (top page with descriptive stuff)  
+                quick test.html  # simple test to see what the user is
+                results.html     # results of test  .. links to descriptiosn of types
+            /numerology
+                numerology.html  # numerology pages (top page with descriptive stuff)  and place to enter details (birth name anc current name/birthdats and stuff)
+
+        /support
+            - support.html       # Support home page
+            - ticket.html        # Support ticket form and view
+        /dashboard
+            - dashboard.html     # User dashboard page  a display of usefull stuff.. currnt astro reading plended with the other info to make a grand reading
+    /routes
+        - main_router.py         # Main router file for primary navigation
+        - user_router.py         # Handles user authentication and profiles
+        - support_router.py      # Handles support system and tickets
+
+        - i_ching_router.py      # Handles I ching stuff
+        - astrology_router.py     # handles astrological stuff
+        - numerology_router.py   # handles numerology stuff
+        - mbti_router.py         # handles mbti stuff
+        - api_router.py          # API endpoints for external integrations (future use)
+    /utilities
+        - ai_utilities.py        # AI tools for chatbots and chart analysis
+        - db_utils.py            # Helper functions for database access
+        - utils                  # functions needed but not thought of
+    /models
+        - user.py                # User model, including OAuth support
+        - chart.py               # Astrology, numerology, MBTI, and I Ching charts model
+        - support.py             # Support ticket model
+        - item.py                # Items for sale (store)
+        - reading.py             # General readings (astrology, numerology, etc.)
+        - mbti.py                # MBTI tests, questions, and results model
+
+
+
+1. Astrology Module:
+Natal Chart Generation: Users can input their birth data (time, date, location) to generate a comprehensive birth chart. This chart provides insights into key life areas such as career, relationships, and personal growth.
+Progression and Rectification Tools: A unique feature that allows users to iteratively adjust their birth time using life events (e.g., marriage, career shifts) and AI-based predictions to refine their astrological profile. This tool offers:
+Life Event Mapping: Match significant life events with astrological transits and progressions, allowing users to estimate or refine their birth time.
+Interactive Birth Chart Tuner: Users can shift their birth time interactively and see how astrological changes impact their personal chart. AI helps suggest potential birth times based on life patterns.
+Personality & Archetype Matching: AI-driven archetype analysis allows users to self-assess how well the predicted birth times match their personality.
+Daily, Weekly, and Monthly Horoscopes: Users receive personalized astrological readings tailored to their specific chart and current planetary transits.
+Astrological Compatibility: Compare birth charts between partners, family members, or friends to explore compatibility and life dynamics.
+2. Numerology Module:
+Life Path Calculations: Based on the user's birth date and name, the numerology module provides insights into their life path number, expression number, and other core numbers that influence their destiny.
+Daily and Yearly Forecasts: Numerology insights combined with daily astrology readings offer guidance for making critical life decisions or understanding yearly trends.
+Interactive Reports: AI delivers ongoing numerology readings, helping users understand their numbers in a larger life context, from relationships to career moves.
+3. MBTI Personality Insights:
+Custom Personality Assessments: Inspired by MBTI, users can take a personality test that reveals their psychological type and decision-making preferences. This assessment provides deep insight into how users interact with the world.
+Cross-System Integration: The platform integrates MBTI insights with astrology and numerology, giving users a complete psychological and spiritual profile.
+AI-Powered Personality Guidance: Personalized guidance based on the user’s MBTI type combined with their astrological and numerological profiles.
+4. I Ching Module:
+Personal Guidance Through I Ching: Users can ask specific questions and receive I Ching readings that provide ancient wisdom and practical advice for navigating life challenges.
+Progress Tracking: Users can track their I Ching readings over time, identifying patterns and reflecting on how the advice has guided their decisions.
+Multiple Profiles: Users can save and manage multiple profiles for different life aspects or people, allowing for in-depth analysis of collective events (e.g., a family holiday or business venture).
+5. Gift Features & AI-Driven Interaction:
+Personalized Gift Charts: Users can gift a luxury, custom-designed birth chart to friends or family members. These charts are printed on premium materials (parchment, leather, or vellum) with gold and silver foil accents and raised inks for an exceptional tactile experience.
+AI Chat for Gift Recipients: Gifted charts come with a personalized link or QR code that allows the recipient to interact with an AI chatbot. This AI is programmed with the recipient’s astrological, numerological, and MBTI data, offering them real-time insights and personalized answers to their life questions.
+Gift Interaction: Both the gift giver and receiver can leave notes for each other on the platform, creating a deeper emotional bond. The gift recipient also receives a significant discount for joining the platform or subscribing to premium services.
+7. Support System with AI Assistance:
+AI-Powered Support: Users can raise support tickets directly on the platform, and an AI-driven system will provide responses to common questions or concerns.
+Real-Time Assistance: The AI offers real-time troubleshooting, helping users navigate the platform and resolve issues quickly.

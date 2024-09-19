@@ -1,0 +1,57 @@
+Detailed List of Web Pages and Forms
+Home Page (/)
+Links:
+
+/astrology – View your astrology chart.
+/numerology – View your numerology report.
+/mbti – Take or view MBTI results.
+/iching – Track I Ching progress or ask a new question.
+/store – Access store to buy services or items.
+Dashboard Page (/dashboard)
+Links:
+
+/astrology – View astrology charts.
+/numerology – View numerology insights.
+/mbti – MBTI test results.
+/iching – I Ching journey tracking.
+/charts – View gifted or saved charts.
+Astrology Page (/astrology)
+Links:
+
+/astrology/rectification – Perform birth time rectification.
+/astrology/transits – View current transits.
+/astrology/gift – Gift an astrology chart. Form: Birth date, time, location.
+Numerology Page (/numerology)
+Links:
+
+/numerology/life-path – View life path number.
+/numerology/gift – Gift a numerology report. Form: Birthdate input for numerology report.
+MBTI Page (/mbti)
+Links:
+
+/mbti/take-test – Take the MBTI test.
+/mbti/result – View previous test results. Form: Multiple-choice MBTI test.
+I Ching Page (/iching)
+Links:
+
+/iching/new-reading – Ask a new I Ching question.
+/iching/progress – View past I Ching readings. Form: Input question for I Ching.
+Gift Chart Page (/gift/{access_link})
+Links:
+
+/join – Invite recipient to join with a discount.
+/message/aunt-jane – Leave a message for sender. Form: Input for a thank-you message.
+Parlor Page (/parlor/{id})
+Links:
+
+/parlor/comment – Leave a comment or question for the pro/user. Form: Comment form.
+Store Page (/store)
+Links:
+
+/store/product/{id} – Product details.
+/store/cart – View shopping cart.
+/checkout – Checkout page. Form: Add items to cart and proceed to checkout.
+Support Page (/support)
+Links:
+
+/support/ticket – Submit a new support ticket. Form: Ticket description, category.

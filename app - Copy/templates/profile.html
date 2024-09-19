@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Timeless Insight{% endblock %}
+
+{% block content %}
+<h1>User Profile</h1>
+{% if user %}
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Name:</strong> {{ user.first_name }} {{ user.last_name }}</p>
+    <p><strong>Birth Date:</strong> {{ user.birth_date }}</p>
+    <p><strong>Birth Time:</strong> {{ user.birth_time }}</p>
+    <p><strong>Location:</strong> {{ user.location }}</p>
+    
+    <h2>MBTI Profile</h2>
+    <pre>{{ user.mbti_profile | tojson(indent=2) }}</pre>
+    
+    <h2>Numerology Profile</h2>
+    <pre>{{ user.numerology_profile | tojson(indent=2) }}</pre>
+    
+    <h2>Astrology Profile</h2>
+    <pre>{{ user.astrology_profile | tojson(indent=2) }}</pre>
+    
+    <h2>I Ching Progress</h2>
+    <pre>{{ user.iching_progress | tojson(indent=2) }}</pre>
+    
+    <a href="{{ url_for('user_router:edit_profile') }}" role="button">Edit Profile</a>
+{% else %}
+    <p>User not found or not logged in.</p>
+{% endif %}
+{% endblock %}

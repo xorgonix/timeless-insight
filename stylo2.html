@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L7LNB8BZPJ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-L7LNB8BZPJ');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stylo-Matic</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/open-props/easings.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">&#9776;</button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#problem">Why Stylo-Matic?</a></li>
+                    <li><a href="#how-it-works">How it Works</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#vision">Vision</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="theme-toggle" title="Toggles light & dark" aria-label="auto"
+                aria-live="polite">
+                <svg class="sun-and-moon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
+                    <mask class="moon" id="moon-mask">
+                        <rect x="0" y="0" width="100%" height="100%" fill="white" />
+                        <circle cx="24" cy="10" r="6" fill="black" />
+                    </mask>
+                    <circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)" fill="currentColor" />
+                    <g class="sun-beams" stroke="currentColor">
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </g>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div>
+            <h1>Welcome to Stylo-Matic.com</h1>
+            <p>Unlock the power of AI to emulate <strong>*your*</strong> unique writing style—or that of <strong>your favorite author</strong>. Don't let AI content sound robotic. Let your words shine.</p>
+            <a href="#how-it-works" class="button primary">Learn More</a>
+        </div>
+        <!-- Visual elements: Add a modern background or image to represent creativity and technology working together -->
+        <img src="hero-image.jpg" alt="AI Writing Assistance" class="hero-image">
+    </section>
+
+    <!-- The Problem Section -->
+    <section class="section" id="problem">
+        <h2>Why Stylo-Matic.com?</h2>
+        <div class="grid">
+            <article>
+                <h3>AI-Generated Content Lacks Personality</h3>
+                <p>Ever read something and thought, "This doesn’t sound like me at all"? AI-generated content often feels robotic and impersonal, and your unique voice gets lost. With Stylo-Matic, your content feels natural, engaging, and sounds exactly like <em>you</em>.</p>
+            </article>
+            <article>
+                <h3>Consistency is Key</h3>
+                <p>Build trust with a unified voice. Whether you're running a brand, blog, or social media account, consistency makes you recognizable and reliable. Stylo-Matic keeps your content on-brand and authentic, every time.</p>
+            </article>
+            <article>
+                <h3>Save Time and Effort</h3>
+                <p>Stop wasting hours tweaking AI text to sound like you. Stylo-Matic saves time by delivering the perfect content on the first try, so you can focus on what matters—building your business or writing your next masterpiece.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- The Solution Section -->
+    <section class="section" id="how-it-works">
+        <h2>The Solution: Personalized AI Style Guides</h2>
+        <div class="grid">
+            <article>
+                <h3>Step 1: Upload Your Writing Samples</h3>
+                <p>Simply upload samples of your writing that capture your style. Our AI analyzes these to understand your unique voice—tone, vocabulary, sentence structure, and more.</p>
+            </article>
+            <article>
+                <h3>Step 2: AI Analysis</h3>
+                <p>Our AI delves deep into the nuances of your writing. The result? A detailed, accurate style guide that’s unmistakably you.</p>
+            </article>
+            <article>
+                <h3>Step 3: Generate Perfect Content</h3>
+                <p>Use your personalized style guide to create content that’s engaging and authentic. It's like having your personal ghostwriter, ready whenever you need it.</p>
+            </article>
+            <article>
+                <h3>Step 4: Seamless Integration</h3>
+                <p>Integrate your style guide with ChatGPT, custom GPT models, or any AI assistant. Our Chrome extension makes using your style guide effortless, wherever you write.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <h2>Features That Set Us Apart</h2>
+        <div class="grid">
+            <article>
+                <h3>AI-Powered Style Matching</h3>
+                <p>Our AI captures your unique writing style with unparalleled accuracy, ensuring your content always feels like it was written by <em>you</em>.</p>
+            </article>
+            <article>
+                <h3>Interactive Dashboard</h3>
+                <p>Fine-tune your style guide in real-time with our intuitive dashboard. Adjust tone, structure, and vocabulary to perfection.</p>
+            </article>
+            <article>
+                <h3>Seamless Integration</h3>
+                <p>Integrate Stylo-Matic with your favorite platforms using our Chrome extension. Streamline your workflow and boost productivity effortlessly.</p>
+            </article>
+            <article>
+                <h3>Comprehensive Feedback System</h3>
+                <p>Improve continuously with A/B testing, feedback loops, and prompt analysis to make your AI content even better.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Customer Testimonials Section -->
+    <section class="section">
+        <h2>What Our Users Say</h2>
+        <div class="grid">
+            <article>
+                <p>"Stylo-Matic.com has transformed the way I create content. The AI is incredibly accurate and easy to use."</p>
+                <p>- Jane Doe, Content Creator</p>
+            </article>
+            <article>
+                <p>"The onboarding process was seamless, and the results were amazing. Highly recommend!"</p>
+                <p>- John Smith, Blogger</p>
+            </article>
+            <article>
+                <p>"I love how Stylo-Matic.com captures my writing style perfectly. It has made content creation so much easier."</p>
+                <p>- Emily Johnson, Author</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="pricing">
+        <h2>Pricing</h2>
+        <div class="grid">
+            <article>
+                <h3>Free</h3>
+                <p>Basic features for free. Perfect for individuals testing the waters.</p>
+            </article>
+            <article>
+                <h3>Writer</h3>
+                <p>Includes features for writers. $14.95/month—ideal for freelancers and personal projects. Coming Soon!</p>
+            </article>
+            <article>
+                <h3>Pro</h3>
+                <p>Advanced features for professionals and teams. $29.95/month—collaborate with your team, sharing styles and optimizing content. Coming Soon!</p>
+            </article>
+            <article>
+                <h3>Enterprise</h3>
+                <p>Custom pricing for large businesses. All features included, tailored to your specific needs.</p>
+            </article>
+        </div>
+        <a href="#pricing" class="button primary">Get Started Free</a>
+        <a href="#contact" class="button secondary">Contact Sales</a>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="vision">
+        <h2>The Vision Behind Stylo-Matic.com</h2>
+        <p>I'm Michael Andersen, the founder of Stylo-Matic.com. After decades in IT consulting for Fortune 500 companies, I took a break in 2020 and dove into generative AI. I quickly realized a glaring issue with AI-written content: it lacked style. That's why I created Stylo-Matic—to bring your unique voice to life. Some day, AI may write in any style you want, but for now, Stylo-Matic offers the best way to make AI content feel natural and personal.</p>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <h2>Stay Updated!</h2>
+        <p>Want to be the first to know when Stylo-Matic.com launches? Enter your details below to join our notification list and receive updates straight to your inbox.</p>
+        <form action="https://formspree.io/f/xgvwoykp" method="POST" class="contact-form">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Your email</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="message">Your message (optional)</label>
+            <textarea id="message" name="message"></textarea>
+
+            <button type="submit">Notify Me!</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Stylo-Matic.com. All rights reserved.</p>
+            <nav>
+                <ul>
+                    <li><a href="#">Terms and Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

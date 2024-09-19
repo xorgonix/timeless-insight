@@ -1,0 +1,113 @@
+
+
+FastAPI Web App MVP Specification
+This MVP is a FastAPI web application using Jinja2 templating. Users can log in with email/password, with future compatibility for third-party logins (Google, GitHub, Facebook). It uses SQLAlchemy with SQLite as the database.
+
+
+
+
+
+it will use a directory structure like this:
+
+use pico css   <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+>
+
+be prepared to use  light/dark/auto modes 
+
+have light/dark mode.
+
+
+Project Structure
+Top-level files:
+
+main.py - The entry point for the FastAPI app.
+.gitignore - Define ignored files (e.g., *.env, __pycache__/, *.sqlite3).
+.env - Environment variables for sensitive information (e.g., secret keys).
+App folder structure:
+
+/app
+    /static
+        /css
+            - styles.css         # Main CSS file
+        /js
+            - scripts.js         # Main JavaScript file
+        /assets
+            - background.jpg     # Background images
+            - icons/             # Icon files
+    /templates
+        - base.html              # Base template layout
+        - index.html             # Home page template
+        /user
+            - signup.html        # Signup page template
+            - login.html         # Login page template
+            - profile.html       # User profile page
+            - reset_password.html# Password reset template
+        /paths
+            /i_ching
+                - iching.html      # Overview of I Ching
+                - reading.html     # User can cast virtual coins/sticks or enter real-life results
+            /astrology
+                - astrology.html   # Astrology overview with user input for birth data
+            /mbti
+                - mbti.html        # Overview of MBTI
+                - quick_test.html  # Quick MBTI test
+                - results.html     # MBTI test results and descriptions
+            /numerology
+                - numerology.html  # Numerology overview and user input for birth name/date
+        /support
+            - support.html       # Support home page
+            - ticket.html        # Support ticket form and view
+        /dashboard
+            - dashboard.html     # User dashboard with a combined reading
+    /routes
+        - main_router.py         # Main routes
+        - user_router.py         # Handles user auth and profiles
+        - support_router.py      # Handles support and tickets
+        - i_ching_router.py      # Handles I Ching
+        - astrology_router.py    # Handles Astrology
+        - numerology_router.py   # Handles Numerology
+        - mbti_router.py         # Handles MBTI
+        - api_router.py          # API endpoints for future external integrations
+    /utilities
+        - ai_utilities.py        # AI tools for chatbots and chart analysis
+        - db_utils.py            # Database helper functions
+        - utils.py               # General utility functions
+    /models
+        - user.py                # User model, OAuth support included
+        - chart.py               # Models for astrology, numerology, MBTI, and I Ching charts
+        - support.py             # Support ticket model
+        - item.py                # Item model for store (future feature)
+        - reading.py             # General readings model (astrology, numerology, etc.)
+        - mbti.py                # MBTI model for tests, questions, results
+Key Features
+1. Authentication System:
+Email/Password login (Future-proofing for OAuth integration: Google, GitHub, Facebook).
+SQLAlchemy + SQLite for storing user credentials and sessions.
+OAuth future setup - Add OAuth2 configurations to .env.
+2. Modules:
+Astrology Module:
+Natal Chart Generation: Users input birth data to generate charts.
+Life Event Mapping & Rectification Tools: Refine charts with life events, AI predictions.
+Interactive Chart Tuner: Users adjust birth time, AI suggests life-pattern-based refinements.
+Horoscopes: Daily/weekly/monthly personalized astrological readings.
+Astrological Compatibility: Compare user charts for relationships.
+Numerology Module:
+Life Path Calculations: Insights from the user's name and birth date.
+Daily/Yearly Forecasts: Numerology and astrology combined.
+Interactive Reports: AI-driven insights on life decisions.
+MBTI Module:
+Personality Assessments: Users take a custom MBTI-based test.
+Integration with Astrology/Numerology: Full user profile combining personality with astrology.
+AI Guidance: Personalized advice based on MBTI type and chart.
+I Ching Module:
+Personal Guidance: Users can ask questions and receive I Ching readings.
+Progress Tracking: Track readings over time, analyze patterns.
+Multiple Profiles: Save different profiles for various purposes (family, business).
+3. Gift Features & AI-Driven Interaction:
+Custom Gift Charts: Users can gift personalized birth charts.
+AI Chat for Recipients: Gift recipients receive insights and interact with an AI based on their chart.
+4. Support System:
+AI-Powered Support: Users can raise support tickets, with AI handling common queries.
+Real-Time Assistance: Troubleshooting and help via AI for quick issue resolution.

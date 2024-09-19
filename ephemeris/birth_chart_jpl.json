@@ -1,0 +1,212 @@
+{
+    "birth_details": {
+        "location": {
+            "latitude": 56.36,
+            "longitude": 8.6164
+        }
+    },
+    "planets": {
+        "Sun": {
+            "sign": "Pisces",
+            "degrees": -0.0,
+            "retrograde": false
+        },
+        "Moon": {
+            "sign": "Aries",
+            "degrees": 0.03,
+            "retrograde": false
+        },
+        "Mercury": {
+            "sign": "Pisces",
+            "degrees": -2.08,
+            "retrograde": false
+        },
+        "Venus": {
+            "sign": "Pisces",
+            "degrees": -1.41,
+            "retrograde": false
+        },
+        "Mars": {
+            "sign": "Aries",
+            "degrees": 2.0,
+            "retrograde": false
+        },
+        "Jupiter": {
+            "sign": "Aries",
+            "degrees": 0.99,
+            "retrograde": false
+        },
+        "Saturn": {
+            "sign": "Aries",
+            "degrees": 0.93,
+            "retrograde": false
+        },
+        "Uranus": {
+            "sign": "Aries",
+            "degrees": 0.71,
+            "retrograde": false
+        },
+        "Neptune": {
+            "sign": "Aries",
+            "degrees": 1.78,
+            "retrograde": false
+        },
+        "Pluto": {
+            "sign": "Aries",
+            "degrees": 12.26,
+            "retrograde": false
+        }
+    },
+    "aspects": [
+        [
+            "Sun",
+            "Moon",
+            "Conjunction"
+        ],
+        [
+            "Sun",
+            "Mercury",
+            "Conjunction"
+        ],
+        [
+            "Sun",
+            "Venus",
+            "Conjunction"
+        ],
+        [
+            "Sun",
+            "Mars",
+            "Conjunction"
+        ],
+        [
+            "Sun",
+            "Jupiter",
+            "Conjunction"
+        ],
+        [
+            "Sun",
+            "Saturn",
+            "Conjunction"
+        ],
+        [
+            "Sun",
+            "Uranus",
+            "Conjunction"
+        ],
+        [
+            "Sun",
+            "Neptune",
+            "Conjunction"
+        ],
+        [
+            "Moon",
+            "Mercury",
+            "Conjunction"
+        ],
+        [
+            "Moon",
+            "Venus",
+            "Conjunction"
+        ],
+        [
+            "Moon",
+            "Mars",
+            "Conjunction"
+        ],
+        [
+            "Moon",
+            "Jupiter",
+            "Conjunction"
+        ],
+        [
+            "Moon",
+            "Saturn",
+            "Conjunction"
+        ],
+        [
+            "Moon",
+            "Uranus",
+            "Conjunction"
+        ],
+        [
+            "Moon",
+            "Neptune",
+            "Conjunction"
+        ],
+        [
+            "Mercury",
+            "Venus",
+            "Conjunction"
+        ],
+        [
+            "Mercury",
+            "Uranus",
+            "Conjunction"
+        ],
+        [
+            "Venus",
+            "Jupiter",
+            "Conjunction"
+        ],
+        [
+            "Venus",
+            "Saturn",
+            "Conjunction"
+        ],
+        [
+            "Venus",
+            "Uranus",
+            "Conjunction"
+        ],
+        [
+            "Mars",
+            "Jupiter",
+            "Conjunction"
+        ],
+        [
+            "Mars",
+            "Saturn",
+            "Conjunction"
+        ],
+        [
+            "Mars",
+            "Uranus",
+            "Conjunction"
+        ],
+        [
+            "Mars",
+            "Neptune",
+            "Conjunction"
+        ],
+        [
+            "Jupiter",
+            "Saturn",
+            "Conjunction"
+        ],
+        [
+            "Jupiter",
+            "Uranus",
+            "Conjunction"
+        ],
+        [
+            "Jupiter",
+            "Neptune",
+            "Conjunction"
+        ],
+        [
+            "Saturn",
+            "Uranus",
+            "Conjunction"
+        ],
+        [
+            "Saturn",
+            "Neptune",
+            "Conjunction"
+        ],
+        [
+            "Uranus",
+            "Neptune",
+            "Conjunction"
+        ]
+    ]
+}
